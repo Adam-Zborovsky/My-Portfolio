@@ -1,0 +1,67 @@
+[
+  {
+    "id": "web",
+    "label": "Web / Frontend",
+    "file": "CV_Adam_Zborovsky_Web.pdf",
+    "headline": "Web & Frontend Developer",
+    "use": "Web, frontend, UI or accessibility roles. Highlights React, responsive interfaces and Hebrew RTL work.",
+    "summary": "I build React and Next.js interfaces with TypeScript, including a bilingual storefront with Hebrew RTL layouts and an interactive product builder in MegaBead. I can also connect the UI to APIs and maintain the server-side features behind it.",
+    "skills": {
+      "Frontend": "React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS",
+      "UI": "Responsive layout, Hebrew RTL, bilingual interfaces, keyboard-friendly controls",
+      "Supporting stack": "Node.js, REST APIs, PostgreSQL, Git, Docker"
+    }
+  },
+  {
+    "id": "backend",
+    "label": "Backend / Integrations",
+    "file": "CV_Adam_Zborovsky_Backend_Integrations.pdf",
+    "headline": "Backend & Integrations Developer",
+    "use": "Backend, API, technical implementation or integrations roles. Highlights API contracts, SQL and data modeling.",
+    "summary": "I build TypeScript APIs and data models. Layover uses a Fastify API with shared schemas and validated receipt extraction; PantryPal documents its recipe and shopping workflows through OpenAPI. VAM Store adds a PostgreSQL-backed checkout with inventory holds.",
+    "skills": {
+      "Backend": "Node.js, TypeScript, Fastify, Express, Python, REST APIs, OpenAPI",
+      "Data": "SQL, PostgreSQL, SQLite, Prisma, MongoDB, Redis",
+      "Delivery": "Docker, Docker Compose, Git, GitHub Actions"
+    }
+  },
+  {
+    "id": "ai",
+    "label": "Applied AI / Automation",
+    "file": "CV_Adam_Zborovsky_AI_Automation.pdf",
+    "headline": "Applied AI & Automation Developer",
+    "use": "Applied AI, LLM integration or workflow-automation roles. Highlights structured extraction, speech transcription and recovery paths.",
+    "summary": "I integrate AI into software workflows. Layover uses Gemini to turn receipt images into validated expense records; Orpheus uses Whisper for local Hebrew and English dictation, with a recovery path when Windows cannot insert text.",
+    "skills": {
+      "Applied AI": "Gemini API, image-to-structured-data extraction, schema validation, Whisper",
+      "Application stack": "Python, PySide6, TypeScript, Node.js, Fastify, REST APIs, SQLite",
+      "Testing & delivery": "pytest, Docker, Git, GitHub Actions"
+    }
+  },
+  {
+    "id": "mobile",
+    "label": "Mobile",
+    "file": "CV_Adam_Zborovsky_Mobile.pdf",
+    "headline": "Mobile Application Developer",
+    "use": "Mobile, React Native, Expo or Flutter roles. Highlights offline capture, device storage and sync.",
+    "summary": "I build mobile apps with React Native, Expo, and Flutter. Layover captures receipts offline and exports expense reports; Zest keeps its Flutter collection usable offline and syncs saved data through a Fastify API.",
+    "skills": {
+      "Mobile": "React Native, Expo, Flutter, Dart, TypeScript, offline storage and sync",
+      "APIs & data": "Node.js, Fastify, REST APIs, SQLite, PostgreSQL",
+      "Delivery": "Flutter Test, Git, Docker"
+    }
+  },
+  {
+    "id": "quality",
+    "label": "Development / QA Automation",
+    "file": "CV_Adam_Zborovsky_Development_QA.pdf",
+    "headline": "Software Developer | Test Automation",
+    "use": "Developer roles with test automation, API testing or regression coverage. Highlights documented project tests; not a claim of dedicated QA employment.",
+    "summary": "I build software and test the paths users depend on. PantryPal includes Jest and Supertest API coverage and Flutter widget tests; Orpheus uses pytest and includes a recovery path when Windows cannot insert a transcript.",
+    "skills": {
+      "Testing": "Jest, Supertest, pytest, Flutter Test, API integration tests, widget tests",
+      "Development": "TypeScript, JavaScript, Python, Dart, React, Node.js, REST APIs",
+      "Tools": "Git, GitHub Actions, Docker"
+    }
+  }
+]
