@@ -1,0 +1,26 @@
+/* Linear reading order for the application PDFs. The public HTML keeps its own layout. */
+@page { size:A4; margin:14mm 18mm; }
+* { box-sizing:border-box; }
+body { margin:0; color:#1c1c1e; font:10.5pt/1.4 Arial,sans-serif; }
+header { padding-bottom:12pt; border-bottom:.8pt solid #e8e6e1; }
+.eyebrow { margin:0; color:#0f766e; font-size:9.5pt; font-weight:700; }
+h1 { margin:4pt 0 0; font:700 28pt/1.15 Georgia,serif; }
+.contact,.location { margin:5pt 0 0; font-size:9.25pt; }
+.contact .dot { margin:0 3pt; }
+a { color:#0f766e; }
+.summary p { margin:12pt 0 0; }
+h2 { margin:10pt 0 4pt; color:#0f766e; font-size:10pt; }
+.skill-row { margin:2pt 0; font-size:10pt; }
+.skill-label { font-weight:700; }
+.languages { margin-top:7pt; font-size:9.5pt; }
+.languages span + span { margin-left:8pt; }
+.divider { height:0; margin:10pt 0 0; border:0; border-top:.8pt solid #e8e6e1; }
+.edu-date,.project-links,.project-year { font-size:9.25pt; }
+.edu-header h2,.project-header h3 { margin:0; }
+.education { margin-top:8pt; }
+.project { break-inside:avoid; margin-bottom:10pt; }
+.project:last-child { margin-bottom:0; }
+.project-header h3 { font-size:11pt; }
+.project-desc { margin:3pt 0; }
+.tags { font-size:9pt; font-weight:700; }
+.tags span + span::before { content:', '; }

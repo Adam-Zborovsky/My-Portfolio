@@ -1,30 +1,396 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Adam Zborovsky — Full-Stack Developer</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adam Zborovsky — Full-Stack Developer</title>
 <style>
-@page { size:A4; margin:18mm 17mm; }
-body { color:#161c20; font:11pt/1.42 Arial,sans-serif; margin:0; }
-a { color:#194f59; text-underline-offset:.14em; }
-h1 { font-size:28pt; line-height:1.08; margin:0 0 5pt; }
-h2 { font-size:13pt; margin:12pt 0 5pt; border-bottom:1px solid #abb9bb; padding-bottom:3pt; }
-h3 { font-size:11.5pt; margin:0; }
-p { margin:4pt 0; }
-.role {font-weight:bold; font-size:12pt; }
-.contacts {font-size:10pt; margin:8pt 0 10pt; }
-article {break-inside:avoid; margin-bottom:7pt; }
-.project-link,.technologies {font-size:10pt; }
-@media screen {body {max-width:178mm; margin:24px auto; padding:20px;}}
-</style></head>
-<body><header><h1>Adam Zborovsky</h1><p class="role">Full-Stack Developer</p><p class="contacts">Ramat Gan, Israel · <a href="mailto:adamzborovsky@gmail.com">adamzborovsky@gmail.com</a><br><a href="https://adamzborovsky.com/">adamzborovsky.com</a> · <a href="https://github.com/Adam-Zborovsky">github.com/Adam-Zborovsky</a> · <a href="https://www.linkedin.com/in/adam-zborovsky/">linkedin.com/in/adam-zborovsky</a></p></header>
-<main>
-<!-- résumé-profile:start -->
-<p>I build full-stack web, mobile, and desktop software, with a focus on accessible interfaces and offline workflows. Accessibility is personal to me: I’ve represented the Israel ParaSport Center at events across the U.S., sharing my experience of living with a physical disability and advocating for people with disabilities.</p>
-<section><h2>Skills</h2><p><strong>Web:</strong> TypeScript, JavaScript, React, Next.js, HTML, CSS, responsive UI, RTL</p><p><strong>Backend &amp; Data:</strong> Node.js, Fastify, Express, REST APIs, SQL, PostgreSQL, Prisma, SQLite, MongoDB, Redis</p><p><strong>Mobile &amp; Desktop:</strong> React Native, Expo, Flutter, Dart, Python, PySide6</p><p><strong>AI, Testing &amp; Tools:</strong> Gemini, Whisper, Jest, pytest, Docker, Git, GitHub Actions</p></section>
-<!-- résumé-profile:end -->
-<section><h2>Selected Projects</h2>
-<article><h3>VAM Store — Hebrew-first accessibility storefront</h3><p class="project-link"><a href="https://vam.co.il/">Live storefront</a> · 2026</p><p class="project-description">Built a bilingual storefront with right-to-left layout, a checkout that holds inventory for 15 minutes, and an admin dashboard for order management.</p><p class="technologies">Next.js, TypeScript, PostgreSQL, Prisma</p></article>
-<article><h3>Layover — Mobile receipt and expense tracker</h3><p class="project-link"><a href="https://github.com/Adam-Zborovsky/Layover">Source and screenshots</a> · 2026</p><p class="project-description">Built a receipt tracker that captures photos offline, uses Gemini to extract expense details, and exports PDF or CSV reports for reimbursement.</p><p class="technologies">React Native, Expo, TypeScript, Fastify, SQLite</p></article>
-<article><h3>Orpheus — Bilingual Windows dictation</h3><p class="project-link"><a href="https://github.com/Adam-Zborovsky/Orpheus">Source and setup</a> · <a href="https://github.com/Adam-Zborovsky/Orpheus/releases/tag/v0.1.0">Windows release</a> · 2026</p><p class="project-description">Built Windows dictation with local Whisper transcription in English and Hebrew, a global shortcut, and a way to recover text if insertion fails.</p><p class="technologies">Python, PySide6, Whisper, SQLite, Windows API</p></article>
-</section>
-<section><h2>Education</h2><p><strong>HackerU — Full Stack Development</strong> · 2025 · 535 hours</p></section>
-<section><h2>Languages</h2><p>Hebrew (native) · English (fluent) · Russian (fluent)</p></section></main>
-</body></html>
+  @font-face{font-family:'Playfair Display';src:url('Resumes/Fonts/PlayfairDisplay-ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap;}
+  @font-face{font-family:'DM Sans';src:url('Resumes/Fonts/DM-Sans.woff2') format('woff2');font-weight:400 700;font-display:swap;}
+  @font-face{font-family:'Source Serif 4';src:url('Resumes/Fonts/Source-Serif-4.woff2') format('woff2');font-weight:400;font-display:swap;}
+
+  :root{
+    --teal:#0d9488;
+    --teal-dark:#0f766e;
+    --teal-light:#cceae7;
+    --divider:#e8e6e1;
+    --ink:#1c1c1e;
+    --body-dark:#3e3e42;
+    --body-light:#6e6e73;
+
+    --font-display:'Playfair Display', Georgia, serif;
+    --font-sans:'DM Sans', Arial, sans-serif;
+    --font-serif:'Source Serif 4', Georgia, serif;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ background:#e9e7e2; }
+
+  body{
+    margin:0;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .page{
+    width:594.96pt;
+    max-width:100%;
+    min-height:841.92pt;
+    margin:24px auto;
+    background:#ffffff;
+    padding:19pt 53pt 24pt 53pt;
+    box-shadow:0 2px 24px rgba(0,0,0,0.10);
+  }
+
+  /* ---------- Header ---------- */
+
+  .accent-tick{
+    width:32.25pt;
+    height:1.5pt;
+    background:var(--teal);
+    margin-bottom:13pt;
+  }
+
+  .eyebrow{
+    margin:0;
+    font-family:var(--font-sans);
+    font-weight:600;
+    font-size:6.56pt;
+    line-height:1.3;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--teal);
+  }
+
+  h1.name{
+    margin:7pt 0 0 0;
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:30pt;
+    line-height:1.05;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+
+  p.contact{
+    margin:9pt 0 0 0;
+    font-family:var(--font-sans);
+    font-weight:400;
+    font-size:7.31pt;
+    color:var(--body-dark);
+  }
+  p.contact a{
+    color:var(--body-dark);
+    text-decoration:none;
+  }
+  p.contact a:hover{ text-decoration:underline; }
+  a:focus-visible{ outline:2px solid var(--teal-dark); outline-offset:2px; }
+  .visually-hidden{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  p.contact .dot{
+    color:var(--teal-light);
+    margin:0 4pt;
+  }
+
+  p.location{
+    margin:5pt 0 0 0;
+    font-family:var(--font-sans);
+    font-weight:400;
+    font-size:7.03pt;
+    color:var(--body-light);
+  }
+
+  /* ---------- Intro grid: summary + skills ---------- */
+
+  .intro-grid{
+    margin-top:20pt;
+    display:grid;
+    grid-template-columns: 227pt 1fr;
+    column-gap:32.6pt;
+    align-items:start;
+  }
+
+  .summary p{
+    margin:0;
+    font-family:var(--font-serif);
+    font-weight:400;
+    font-size:10pt;
+    line-height:1.55;
+    color:var(--body-dark);
+  }
+
+  .skills{
+    display:flex;
+    flex-direction:column;
+  }
+
+  .skill-row{
+    margin-bottom:7pt;
+  }
+  .skill-row:last-of-type{ margin-bottom:0; }
+
+  .skill-label{
+    display:block;
+    font-family:var(--font-sans);
+    font-weight:600;
+    font-size:7pt;
+    letter-spacing:0.13em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin-bottom:5pt;
+  }
+
+  .skill-list{
+    display:block;
+    font-family:var(--font-sans);
+    font-weight:400;
+    font-size:8.25pt;
+    line-height:1.35;
+    color:var(--body-dark);
+  }
+
+  .languages{
+    margin-top:4pt;
+    font-family:var(--font-sans);
+    font-size:8.25pt;
+    color:var(--body-dark);
+  }
+  .languages span{ margin-right:12pt; }
+  .languages span:last-child{ margin-right:0; }
+  .languages strong{
+    font-weight:600;
+    color:var(--ink);
+  }
+
+  /* ---------- Dividers ---------- */
+
+  .divider{
+    border:none;
+    height:0.75pt;
+    background:var(--divider);
+    margin:14pt 0 18pt 0;
+  }
+
+  /* ---------- Education ---------- */
+
+  .edu-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:12pt;
+  }
+  .edu-header h2{
+    margin:0;
+    font-family:var(--font-sans);
+    font-weight:600;
+    font-size:10.25pt;
+    color:var(--ink);
+  }
+  .edu-date{
+    font-family:var(--font-sans);
+    font-weight:500;
+    font-size:6.56pt;
+    color:var(--body-light);
+    white-space:nowrap;
+  }
+
+  p.edu-desc{
+    margin:6pt 0 0 0;
+    font-family:var(--font-serif);
+    font-weight:400;
+    font-size:9.5pt;
+    line-height:1.55;
+    color:var(--body-light);
+  }
+
+  /* ---------- Projects ---------- */
+
+  .section-heading{
+    display:flex;
+    align-items:center;
+    gap:8pt;
+    margin-bottom:10pt;
+  }
+  .section-heading h2{
+    margin:0;
+    font-family:var(--font-sans);
+    font-weight:700;
+    font-size:7pt;
+    letter-spacing:0.13em;
+    text-transform:uppercase;
+    color:var(--teal-dark);
+    white-space:nowrap;
+  }
+  .section-heading .rule{
+    flex:1 1 auto;
+    height:0.75pt;
+    background:var(--divider);
+  }
+
+  .project{
+    border-left:1.5pt solid var(--teal-light);
+    padding-left:8.65pt;
+    margin-bottom:13pt;
+    break-inside:avoid;
+  }
+  .project:last-child{ margin-bottom:0; }
+
+  .project-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:12pt;
+  }
+  .project-header h3{
+    margin:0;
+    font-family:var(--font-sans);
+    font-weight:700;
+    font-size:10.75pt;
+    color:var(--ink);
+  }
+  .project-year{
+    font-family:var(--font-sans);
+    font-weight:500;
+    font-size:6.38pt;
+    color:var(--body-light);
+    white-space:nowrap;
+  }
+
+  a.project-link{
+    display:inline-block;
+    margin-top:7pt;
+    font-family:var(--font-sans);
+    font-weight:500;
+    font-size:6.56pt;
+    color:var(--ink);
+    text-decoration:none;
+  }
+  a.project-link:hover{ text-decoration:underline; }
+
+  p.project-desc{
+    margin:7pt 0 0 0;
+    font-family:var(--font-serif);
+    font-weight:400;
+    font-size:9.5pt;
+    line-height:1.52;
+    color:var(--body-dark);
+  }
+
+  .tags{
+    margin-top:6pt;
+    display:flex;
+    flex-wrap:wrap;
+    row-gap:3pt;
+    column-gap:6pt;
+  }
+  .tags span{
+    font-family:var(--font-sans);
+    font-weight:600;
+    font-size:7.25pt;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--teal);
+    white-space:nowrap;
+  }
+
+  /* ---------- Print ---------- */
+
+  @page{
+    size:A4;
+    margin:0;
+  }
+  @media screen and (max-width:740px){
+    .page{ margin:0 auto; padding:24px clamp(18px,5vw,48px); min-height:100vh; }
+    .intro-grid{ grid-template-columns:1fr; row-gap:14pt; }
+    .contact{ overflow-wrap:anywhere; }
+    h1.name{ font-size:clamp(24pt,8vw,30pt); }
+  }
+  @media print{
+    html{ background:#fff; }
+    body{ margin:0; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .page{
+      margin:0 auto;
+      box-shadow:none;
+      width:100%;
+      min-height:0;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="accent-tick"></div>
+    <p class="eyebrow">Full-Stack Developer</p>
+    <h1 class="name">Adam Zborovsky</h1>
+    <p class="contact">
+      <a href="mailto:adamzborovsky@gmail.com">adamzborovsky@gmail.com</a>
+      <span class="dot">·</span>
+      <a href="https://adamzborovsky.com/">adamzborovsky.com</a>
+      <span class="dot">·</span>
+      <a href="https://github.com/Adam-Zborovsky">GitHub</a>
+      <span class="dot">·</span>
+      <a href="https://www.linkedin.com/in/adam-zborovsky/">LinkedIn</a>
+    </p>
+    <p class="location">Ramat Gan, Israel</p>
+  </header>
+  <main>
+    <div class="intro-grid">
+      <div class="summary">
+        <!-- résumé-summary:start -->
+        <p>I build full-stack web, mobile, and desktop software, with a focus on accessible interfaces and offline workflows. Accessibility is personal to me: I’ve represented the Israel ParaSport Center at events across the U.S., sharing my experience of living with a physical disability and advocating for people with disabilities.</p>
+        <!-- résumé-summary:end -->
+      </div>
+      <section class="skills">
+        <h2 class="visually-hidden">Skills</h2>
+        <!-- résumé-skills:start -->
+        <div class="skill-row"><span class="skill-label">Web</span> <span class="skill-list">TypeScript, JavaScript, React, Next.js, HTML, CSS, responsive UI, RTL</span></div>
+        <div class="skill-row"><span class="skill-label">Backend &amp; Data</span> <span class="skill-list">Node.js, Fastify, Express, REST APIs, SQL, PostgreSQL, Prisma, SQLite, MongoDB, Redis</span></div>
+        <div class="skill-row"><span class="skill-label">Mobile &amp; Desktop</span> <span class="skill-list">React Native, Expo, Flutter, Dart, Python, PySide6</span></div>
+        <div class="skill-row"><span class="skill-label">AI, Testing &amp; Tools</span> <span class="skill-list">Gemini, Whisper, Jest, pytest, Docker, Git, GitHub Actions</span></div>
+        <!-- résumé-skills:end -->
+        <div class="languages">
+          <span><strong>Hebrew</strong> (native)</span>
+          <span><strong>English</strong> (fluent)</span>
+          <span><strong>Russian</strong> (fluent)</span>
+        </div>
+      </section>
+    </div>
+
+    <hr class="divider">
+
+    <section class="education">
+      <div class="edu-header"><h2>HackerU — Full Stack Development</h2> <span class="edu-date">2025 · 535 hours</span></div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="projects">
+      <div class="section-heading"><h2>Selected Projects</h2><div class="rule"></div></div>
+
+    <article class="project">
+      <div class="project-header"><h3>VAM Store — Hebrew-first accessibility storefront</h3> <span class="project-year">2026</span></div>
+      <div class="project-links"><a class="project-link" href="https://vam.co.il/">Live storefront</a></div>
+      <p class="project-desc">Built a bilingual storefront with right-to-left layout, a checkout that holds inventory for 15 minutes, and an admin dashboard for order management.</p>
+      <div class="tags"><span>Next.js</span> <span>TypeScript</span> <span>PostgreSQL</span> <span>Prisma</span></div>
+    </article>
+
+    <article class="project">
+      <div class="project-header"><h3>Layover — Mobile receipt and expense tracker</h3> <span class="project-year">2026</span></div>
+      <div class="project-links"><a class="project-link" href="https://github.com/Adam-Zborovsky/Layover">Source and screenshots</a></div>
+      <p class="project-desc">Built a receipt tracker that captures photos offline, uses Gemini to extract expense details, and exports PDF or CSV reports for reimbursement.</p>
+      <div class="tags"><span>React Native</span> <span>Expo</span> <span>TypeScript</span> <span>Fastify</span> <span>SQLite</span></div>
+    </article>
+
+    <article class="project">
+      <div class="project-header"><h3>Orpheus — Bilingual Windows dictation</h3> <span class="project-year">2026</span></div>
+      <div class="project-links"><a class="project-link" href="https://github.com/Adam-Zborovsky/Orpheus">Source and setup</a> · <a class="project-link" href="https://github.com/Adam-Zborovsky/Orpheus/releases/tag/v0.1.0">Windows release</a></div>
+      <p class="project-desc">Built Windows dictation with local Whisper transcription in English and Hebrew, a global shortcut, and a way to recover text if insertion fails.</p>
+      <div class="tags"><span>Python</span> <span>PySide6</span> <span>Whisper</span> <span>SQLite</span> <span>Windows API</span></div>
+    </article>
+    </section>
+  </main>
+</div>
+</body>
+</html>
